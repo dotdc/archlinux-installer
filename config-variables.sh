@@ -68,9 +68,51 @@ declare -a default_packages=(
 # Desktop variables
 ################################################################################
 
-# Gnome favorite apps
-# Can be found in /usr/share/applications/
-favorite_apps="['org.gnome.Terminal.desktop', 'nautilus.desktop', 'brave-browser.desktop', 'vivaldi-stable.desktop', 'firefox.desktop', 'visual-studio-code.desktop', 'notion.desktop', 'spotify.desktop', 'slack.desktop', 'discord.desktop', 'scummvm.desktop']"
+# Hyprland desktop (Wayland session and its companions)
+declare -a hyprland_packages=(
+    "brightnessctl"              # Brightness keys
+    "ghostty"                    # Terminal
+    "greetd"                     # Login manager
+    "greetd-tuigreet"            # Login greeter
+    "grim"                       # Screenshots
+    "hypridle"                   # Idle management (lock, screen off, suspend)
+    "hyprland"                   # Wayland compositor
+    "hyprlauncher"               # Application launcher
+    "hyprlock"                   # Lock screen
+    "hyprpolkitagent"            # Password prompts for privileged actions
+    "mako"                       # Notifications
+    "noto-fonts"                 # Default UI font
+    "noto-fonts-emoji"
+    "pipewire-pulse"             # Audio
+    "playerctl"                  # Media keys
+    "qt5-wayland"
+    "qt6-wayland"
+    "slurp"                      # Screenshots (region selection)
+    "uwsm"                       # Runs Hyprland as a systemd user session
+    "waybar"                     # Top bar
+    "wireplumber"                # Audio
+    "wl-clipboard"               # Clipboard from the command line
+    "xdg-desktop-portal"
+    "xdg-desktop-portal-gtk"     # File picker
+    "xdg-desktop-portal-hyprland" # Screen sharing
+    "xdg-user-dirs"              # ~/Documents, ~/Pictures...
+    "xorg-xwayland"              # X11 apps on Wayland
+)
+
+# GNOME apps kept on top of Hyprland
+declare -a gnome_packages=(
+    "blueman"                    # Bluetooth (tray + manager)
+    "evince"                     # PDF viewer
+    "file-roller"                # Archives
+    "gnome-calculator"
+    "gnome-keyring"              # Secrets (browsers, VS Code, 1Password...)
+    "gnome-text-editor"
+    "gvfs"                       # Trash and removable drives in Nautilus
+    "loupe"                      # Image viewer
+    "nautilus"                   # Files
+    "network-manager-applet"     # Network (tray + connection editor)
+    "pavucontrol"                # Sound settings
+)
 
 # Desktop specific packages
 declare -a desktop_packages=(
@@ -88,16 +130,12 @@ declare -a desktop_packages=(
     "cups-pdf"
     "discord"
     "docker"
-    "evince"
     "exfatprogs"
     "filezilla"
     "firefox"
     "fprintd"
-    "gdm"
     "gimp"
     "github-cli"
-    "gnome"
-    "gnome-tweaks"
     "go"
     "gparted"
     "helm"
@@ -114,12 +152,10 @@ declare -a desktop_packages=(
     "pacman-contrib"
     "packer"
     "prometheus"
-    "qt5-wayland"
     "ruff"
     "rust"
     "rust-analyzer"
     "rust-wasm"
-    "rxvt-unicode"
     "scummvm"
     "shellcheck"
     "terraform"
@@ -133,10 +169,6 @@ declare -a desktop_packages=(
     "vlc"
     "webp-pixbuf-loader"
     "wireguard-tools"
-    "xdg-desktop-portal"
-    "xdg-desktop-portal-gnome"
-    "xorg"
-    "xorg-server"
     "yamllint"
     "zig"
     "zip"
@@ -147,7 +179,6 @@ declare -a desktop_packages=(
 declare -a aur_packages=(
     "1password"
     "brave-bin"
-    "chrome-gnome-shell"
     "claude-desktop"
     "cura-bin"
     "dosbox-staging"

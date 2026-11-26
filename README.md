@@ -22,7 +22,7 @@ This installer will:
 - Change the root password
 - Install packages, `yay` and some `AUR` packages
 - Install the `systemd-boot` bootloader (no support for bios)
-- Optionally run the desktop post-installer (Gnome, dotfiles, AUR packages...)
+- Optionally run the desktop post-installer (Hyprland, dotfiles, AUR packages...)
 
 ⚠️ This installer will format your disk! I will not be responsible for any data loss or damage to your computer.
 
@@ -44,6 +44,20 @@ cd archlinux-installer
 
 In `auto` mode, the installer will run without prompts and reboot when done.
 In `manual` mode, follow the steps!
+
+## Desktop
+
+With `install_type="desktop"`, the post-installer sets up a Wayland desktop:
+
+- [Hyprland](https://hypr.land) started by `greetd` + `tuigreet` as a `uwsm` session
+- [Ghostty](https://ghostty.org) terminal, Waybar, hyprlauncher, mako, hyprlock and hypridle
+- A few GNOME apps (Files, Evince, Loupe...) and tray applets for network and bluetooth
+
+The installer only installs packages and enables services. The configuration comes from the [dotfiles](https://github.com/dotdc/dotfiles) cloned at the end of the post-install.
+The `dotfiles/` directory of this repository holds the minimal configuration files (`~/.config/hypr`, `~/.config/waybar`, `~/.config/autostart`) to copy there.
+Without them, Hyprland starts with its stock configuration, which expects `kitty` and `dolphin`.
+
+New to Hyprland? Read the [guide for GNOME users](docs/hyprland-guide.md).
 
 ## Contributing
 

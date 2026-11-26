@@ -17,17 +17,23 @@ set -e
 # Desktop Post-install
 ################################################################################
 
-# Configure Keymap for GDM (desktop only)
-mkdir -p /etc/X11/xorg.conf.d
-echo -e "Section \"InputClass\"
-    Identifier \"system-keyboard\"
-    MatchIsKeyboard \"on\"
-    Option \"XkbLayout\" \"${keymap}\"
-EndSection" > /etc/X11/xorg.conf.d/00-keyboard.conf
-
 # Install all packages
 echo -e "[${B}INFO${W}] Install desktop ${Y}pacman${W} packages"
-pacman -Syu --color auto "${desktop_packages[@]}"
+pacman -Syu --color auto "${hyprland_packages[@]}" "${gnome_packages[@]}" "${desktop_packages[@]}"
+
+# Login manager: greetd + tuigreet, starting Hyprland as a uwsm-managed session
+# The command is the Exec line of /usr/share/wayland-sessions/hyprland-uwsm.desktop
+echo -e "[${B}INFO${W}] Configure ${Y}greetd${W}"
+echo -e "[terminal]
+vt = 1
+
+[default_session]
+command = \"tuigreet --time --remember --cmd 'uwsm start -e -D Hyprland hyprland.desktop'\"
+user = \"greeter\"" > /etc/greetd/config.toml
+
+# Unlock the GNOME keyring with the login password (GDM used to do this)
+echo -e "-auth      optional     pam_gnome_keyring.so
+-session   optional     pam_gnome_keyring.so auto_start" >> /etc/pam.d/greetd
 
 # Install yay
 echo -e "[${B}INFO${W}] Install ${Y}yay${W}"
@@ -43,27 +49,14 @@ sudo -u ${username} yay -S --color auto "${aur_packages[@]}"
 
 # Start services
 echo -e "[${B}INFO${W}] Enable systemctl services"
-systemctl enable gdm
+systemctl enable greetd
 systemctl enable NetworkManager
 systemctl enable bluetooth
 systemctl enable nftables
 systemctl enable docker
 systemctl enable cups
 
-# Set Gnome default favorites apps
-mkdir -p /etc/dconf/profile
-mkdir -p /etc/dconf/db/local.d
-echo -e "user-db:user
-system-db:local" > /etc/dconf/profile/user
-echo -e "# Set Gnome default favorites apps
-# To find apps:
-# find / -iname \"*desktop\" -type f -not -path \"/media*\" 2> /dev/null
-[org/gnome/shell]
-favorite-apps = ${favorite_apps}
-" > /etc/dconf/db/local.d/00-favorite-apps
-dconf update
-
-# Install dotfiles for user
+# Install dotfiles for user (they provide the Hyprland, waybar... configuration)
 mkdir -p /home/${username}/Documents/workspace/repos/
 cd /home/${username}/Documents/workspace/repos/
 git clone https://github.com/dotdc/dotfiles
