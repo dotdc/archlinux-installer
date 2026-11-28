@@ -145,8 +145,12 @@ echo -e "[${B}INFO${W}] Running commands from archlinux-postinstall.sh"
 
 echo -e "[${B}INFO${W}] Please run ${Y}cd /opt${W} and ${Y}./archlinux-postinstall.sh${W} to continue"
 
+# Use Cloudflare DNS (Malware)
+echo "nameserver 1.1.1.2" >> /mnt/etc/resolv.conf
+echo "nameserver 1.0.0.2" >> /mnt/etc/resolv.conf
+
 # Run commands in chroot environment
-chroot /mnt /bin/bash <<EOF
+arch-chroot /mnt /bin/bash <<EOF
 cd /opt
 ./archlinux-postinstall.sh
 EOF

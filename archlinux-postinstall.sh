@@ -17,6 +17,10 @@ set -e
 # Post-install
 ################################################################################
 
+# Enable systemd-resolved (DNS resolver)
+echo -e "[${B}INFO${W}] Enable ${Y}systemd-resolved${W}"
+systemctl enable systemd-resolved
+
 # Install the latest archlinux-keyring
 echo -e "[${B}INFO${W}] Install the latest ${Y}archlinux-keyring${W} package"
 pacman -Sy --color auto archlinux-keyring
@@ -85,7 +89,7 @@ echo -e "title Arch Linux
 linux /vmlinuz-linux
 initrd /intel-ucode.img
 initrd /initramfs-linux.img
-${boot_options}" > /boot/loader/entries/arch.conf
+options ${boot_options}" > /boot/loader/entries/arch.conf
 
 mkdir -p /etc/pacman.d/hooks
 
