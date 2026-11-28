@@ -59,7 +59,7 @@ systemctl enable cups
 # Install dotfiles for user (they provide the Hyprland, waybar... configuration)
 mkdir -p /home/${username}/Documents/workspace/repos/
 cd /home/${username}/Documents/workspace/repos/
-git clone https://github.com/dotdc/dotfiles
+git clone -b hyprland https://github.com/dotdc/dotfiles
 cd dotfiles
 su ${username} -c "make all"
 chown -R ${username}: /home/${username}
