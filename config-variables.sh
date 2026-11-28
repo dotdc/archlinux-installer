@@ -83,6 +83,7 @@ declare -a hyprland_packages=(
     "mako"                       # Notifications
     "noto-fonts"                 # Default UI font
     "noto-fonts-emoji"
+    "pipewire-jack"              # Audio (JACK apps through PipeWire, instead of jack2)
     "pipewire-pulse"             # Audio
     "playerctl"                  # Media keys
     "qt5-wayland"
